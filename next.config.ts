@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
       { source: '/services/ai-strategy', destination: '/services', permanent: true },
       { source: '/services/ai-implementation', destination: '/services#workflow-systems', permanent: true },
       { source: '/recovery', destination: '/services', permanent: true },
-      { source: '/resources', destination: '/work', permanent: true },
       {
         source: '/resources/:slug(what-is-geo|what-is-aeo|how-does-chatgpt-decide-which-businesses-to-recommend|why-isnt-my-business-showing-up-in-ai-search|ai-visibility-readiness-checklist)',
         destination: '/work',

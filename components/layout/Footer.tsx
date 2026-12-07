@@ -5,6 +5,7 @@ const footerNav = [
   { label: 'Services',              href: '/services' },
   { label: 'Selected Work', href: '/work' },
   { label: 'Articles', href: '/articles' },
+  { label: 'Resources', href: '/resources' },
   { label: 'Speaking',              href: '/speaking' },
   { label: 'About',                 href: '/about' },
   { label: 'Contact',               href: '/contact' },

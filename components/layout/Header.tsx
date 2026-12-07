@@ -10,6 +10,7 @@ const navItems = [
   { label: 'Services',              href: '/services' },
   { label: 'Selected Work', href: '/work' },
   { label: 'Articles', href: '/articles' },
+  { label: 'Resources', href: '/resources' },
   { label: 'Speaking',              href: '/speaking' },
   { label: 'About',                 href: '/about' },
   { label: 'Contact',               href: '/contact' },
@@ -49,7 +50,7 @@ export function Header() {
 
           {/* ── Desktop nav ── */}
           <nav
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-4 xl:gap-7"
             aria-label="Main navigation"
           >
             {navItems.map((item) => (
