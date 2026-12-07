@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArticleCard } from '@/components/global/ArticleCard'
 import { Container } from '@/components/global/Container'
 import { getAllArticles } from '@/lib/articles'
@@ -43,6 +44,34 @@ export default function ResourcesPage() {
           <Link href="/articles" className="mt-8 inline-block font-semibold text-navy underline underline-offset-4">
             Browse all business articles
           </Link>
+        </Container>
+      </section>
+      <section className="border-t border-silver bg-cloud py-12 md:py-16" aria-labelledby="business-templates">
+        <Container>
+          <h2 id="business-templates" className="font-heading text-3xl font-semibold text-navy">
+            Business Templates &amp; Guides
+          </h2>
+          <div className="mt-6 flex max-w-2xl flex-col gap-5 sm:flex-row sm:items-center">
+            <Image
+              src="/images/meeting-follow-through-kit.png"
+              alt="Meeting Follow-Through Kit cover"
+              width={160}
+              height={160}
+              className="rounded-lg"
+            />
+            <div>
+              <h3 className="font-heading text-xl font-semibold text-navy">Meeting Follow-Through Kit</h3>
+              <p className="mt-2 text-graphite">
+                Get an editable Excel tracker, three Word email templates, and a PDF guide for turning meeting decisions into tasks your team can track.
+              </p>
+              <Link
+                href="https://stan.store/BethAden/p/meeting-followthrough-kit"
+                className="mt-4 inline-block font-semibold text-navy underline underline-offset-4"
+              >
+                Get the kit on Stan
+              </Link>
+            </div>
+          </div>
         </Container>
       </section>
     </>
