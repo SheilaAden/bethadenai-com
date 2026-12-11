@@ -34,7 +34,12 @@ export function ArticleDetail({ article, url, parent }: {
   url: string
   parent: { label: string; href: string }
 }) {
-  const editorialOnboarding = article.slug === 'turn-an-onboarding-checklist-into-a-quiz' && parent.href === '/articles'
+  const editorialCover = parent.href === '/articles'
+    ? {
+        'turn-an-onboarding-checklist-into-a-quiz': { tagline: 'From checklist to practice.', icon: '✓' },
+        'control-your-chatgpt-research-sources': { tagline: 'Check the source before you buy.', icon: '↗' },
+      }[article.slug as 'turn-an-onboarding-checklist-into-a-quiz' | 'control-your-chatgpt-research-sources']
+    : undefined
 
   /* ── Structured Data ── */
   const articleSchema = {
@@ -117,7 +122,7 @@ export function ArticleDetail({ article, url, parent }: {
       />
 
       {/* ── Article Header ── */}
-      <section className={editorialOnboarding ? 'bg-navy py-12 md:py-16' : 'bg-graphite py-14 md:py-20'}>
+      <section className={editorialCover ? 'bg-navy py-12 md:py-16' : 'bg-graphite py-14 md:py-20'}>
         <Container>
           <div className="mb-8">
             <Breadcrumb
@@ -129,13 +134,13 @@ export function ArticleDetail({ article, url, parent }: {
               light
             />
           </div>
-          {editorialOnboarding && (
+          {editorialCover && (
             <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-gold/50 pb-7">
               <div>
                 <p className="mb-3 text-xs font-heading font-semibold uppercase tracking-[0.2em] text-teal">Beth Aden</p>
-                <p className="font-heading text-2xl font-semibold leading-tight text-white md:text-4xl">From checklist to practice.</p>
+                <p className="font-heading text-2xl font-semibold leading-tight text-white md:text-4xl">{editorialCover.tagline}</p>
               </div>
-              <span aria-hidden="true" className="hidden h-16 w-20 items-center justify-center rounded-xl border border-gold text-4xl text-teal sm:inline-flex">✓</span>
+              <span aria-hidden="true" className="hidden h-16 w-20 items-center justify-center rounded-xl border border-gold text-4xl text-teal sm:inline-flex">{editorialCover.icon}</span>
             </div>
           )}
           <div className="max-w-3xl">
@@ -194,7 +199,7 @@ export function ArticleDetail({ article, url, parent }: {
               prose-strong:text-navy prose-strong:font-semibold
               prose-hr:border-silver prose-hr:my-8
               prose-li:text-graphite
-              ${editorialOnboarding ? 'prose-pre:whitespace-pre-wrap prose-pre:break-words prose-pre:border-l-4 prose-pre:border-[#087a76] prose-pre:bg-[#f1f6f6] prose-pre:text-[#183d41] prose-pre:font-sans prose-pre:text-base prose-pre:leading-relaxed [&_pre_code]:font-sans [&_pre_code]:text-[#183d41] [&_.practice-checklist]:rounded-xl [&_.practice-checklist]:bg-[#f6f3ec] [&_.practice-checklist]:p-5 [&_.practice-checklist_ol]:my-0' : ''}
+              ${editorialCover ? 'prose-pre:whitespace-pre-wrap prose-pre:break-words prose-pre:border-l-4 prose-pre:border-[#087a76] prose-pre:bg-[#f1f6f6] prose-pre:text-[#183d41] prose-pre:font-sans prose-pre:text-base prose-pre:leading-relaxed [&_pre_code]:font-sans [&_pre_code]:text-[#183d41] [&_.practice-checklist]:rounded-xl [&_.practice-checklist]:bg-[#f6f3ec] [&_.practice-checklist]:p-5 [&_.practice-checklist_ol]:my-0' : ''}
             `}>
               <MDXRemote source={article.content} />
             </div>
