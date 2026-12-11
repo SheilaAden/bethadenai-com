@@ -1,0 +1,74 @@
+---
+title: "Choose Where ChatGPT Looks Before You Trust the Answer"
+description: "Use ChatGPT Deep Research to compare vendors from sources you choose, flag missing answers, and check the claims before you buy."
+category: "ChatGPT for Business"
+author: "Beth Aden"
+date: "2026-12-11"
+status: "published"
+---
+
+If ChatGPT tells me a scheduling tool costs $29 a month, my next question is: where did that number come from? The vendor’s pricing page? An old roundup? A plan that doesn’t even cover my crew?
+
+Before I ask for a recommendation, I tell ChatGPT where to look and what I need it to prove.
+
+## Start with the decision you need to make
+
+Say a fictional home-services company needs scheduling software for **one dispatcher and six field technicians**. It needs mobile job assignment and customer text reminders. The owner wants to compare the monthly cost for all seven users, without committing to a year upfront.
+
+Start with each vendor’s official pricing page and help docs. Use pricing pages for plan names and rates. Use help docs for details like which plans include text reminders and whether a dispatcher counts as a paid user. A feature page saying “SMS reminders available” doesn’t tell you whether the plan you can afford includes them.
+
+## Choose where Deep Research looks
+
+In ChatGPT, open **Deep research**. If you see **Sites**, choose **Manage sites** and add the vendor websites or documentation domains you want to use. Review the research plan before you let it run.
+
+- **Only those websites:** Leave full-web search off. Use this for the first pass, when you want vendor-documented prices and plan details. If a detail isn’t there, mark it unknown.
+- **Prioritize those websites:** Turn full-web search on to give the selected sites more weight while allowing other websites. Use this in a separate pass for questions such as what dispatchers find hard to set up. Ask ChatGPT to label customer reports separately from facts documented by the vendor.
+
+Those settings control web sources. If you want a websites-only exercise, don’t add uploaded files or connected apps to the run. See [OpenAI’s Deep Research guide](https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt) for the current controls.
+
+## Copy and paste this prompt
+
+```text
+Compare [Vendor A] and [Vendor B] for a home-services company with
+one dispatcher and six field technicians. We need mobile job assignment,
+customer text reminders, and month-to-month billing.
+
+For this first pass, use only the official pricing pages and help docs
+for the sites I selected. Return a table with the claim, exact source
+link, date checked, and any unknowns. Show the plan name, billing term,
+paid seat count, and math for the monthly total. Note any required fees
+or text-message charges separately. If the vendor only displays a rate
+billed annually, label it as such. Don’t present it as month-to-month.
+
+Write “Not verified” when the source doesn’t support the exact claim.
+Finish with up to three questions to ask the vendor. Don’t name a winner
+if a must-have feature or the real monthly cost is still unverified.
+```
+
+## Check the line that could change your decision
+
+Here’s what one row might look like. **The vendor and source details are fictional.** In a real report, use a clickable link to the exact page.
+
+<div className="overflow-x-auto">
+  <table>
+    <caption>Example evidence row for seven users</caption>
+    <thead><tr><th scope="col">Claim</th><th scope="col">Date checked</th><th scope="col">Source</th><th scope="col">What’s still unknown?</th></tr></thead>
+    <tbody><tr><td>Vendor A shows $29 per user per month, billed annually. Seven seats would be $203 per month equivalent if all seven users need seats.</td><td>Dec. 11, 2026<br />Example only</td><td>Vendor A’s official pricing page, Starter plan (fictional)</td><td>Month-to-month price, dispatcher seat requirement, and whether reminders are included.</td></tr></tbody>
+  </table>
+</div>
+
+Open the source beside the claim and look for the actual plan and billing term. If the page says “billed annually,” $203 is a monthly equivalent, not a bill you can pay one month at a time. If it doesn’t answer the reminders question, keep that row open and ask the vendor before buying.
+
+## Your five-minute challenge
+
+<div className="practice-checklist">
+  <ol>
+    <li>Pick one tool you’re considering and one detail that would change your decision.</li>
+    <li>Find the official page that should answer it and decide if you need only that site or a broader search.</li>
+    <li>Write down the claim, exact source link, date checked, and what you still can’t prove. If the page doesn’t back up the claim, mark it “Not verified.”</li>
+  </ol>
+</div>
+
+<a href="https://ai-discovery-lab.bethaden.chatgpt.site/#research" className="!mt-6 inline-flex rounded-lg bg-[#087a76] px-5 py-3 !font-semibold !text-white hover:!underline">Try the free Research Sources lesson</a>
+
+[Browse more ChatGPT for Business lessons](/resources#chatgpt-for-business).
