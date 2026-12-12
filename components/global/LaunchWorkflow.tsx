@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import { BethWalk } from './BethWalk'
 import { Container } from '@/components/global/Container'
 import { Section } from '@/components/global/Section'
 import styles from './LaunchWorkflow.module.css'
@@ -119,30 +120,18 @@ export function LaunchWorkflow() {
 
 export function ClarityBoard() {
   const [sorted, setSorted] = useState(false)
-  const [manual, setManual] = useState(false)
-  const board = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (manual || sorted || !board.current || !('IntersectionObserver' in window)) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let timer: number | undefined
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        observer.disconnect()
-        timer = window.setTimeout(() => setSorted(true), 1800)
-      }
-    }, { threshold: 0.35 })
-    observer.observe(board.current)
-    return () => { observer.disconnect(); window.clearTimeout(timer) }
-  }, [sorted, manual])
+  const manual = useRef(false)
+  const organize = useCallback(() => { if (!manual.current) setSorted(true) }, [])
+  const replay = useCallback(() => { manual.current=false; setSorted(false) }, [])
   return (
     <section className="ba-board">
       <Container>
-        <div className="ba-grid" ref={board}>
+        <div className="ba-grid">
           <div>
             <p className="ba-label">A launch in three handoffs</p>
             <h2 className="text-3xl md:text-4xl">From chaos to clarity</h2>
             <p className="my-5 max-w-md text-silver">Three messages land in your inbox. Here’s how I turn them into a plan your team can run without waiting on you.</p>
-            <button type="button" className="cursor-pointer rounded-md border border-teal px-4 py-2 font-semibold hover:bg-white/10" onClick={() => { setManual(true); setSorted(!sorted) }}>
+            <button type="button" className="cursor-pointer rounded-md border border-teal px-4 py-2 font-semibold hover:bg-white/10" onClick={() => { manual.current=true; setSorted(!sorted) }}>
               {sorted ? 'Show the original messages' : 'Organize the work →'}
             </button>
           </div>
@@ -160,6 +149,7 @@ export function ClarityBoard() {
             ))}
           </div>
         </div>
+        <BethWalk organize={organize} replay={replay} />
       </Container>
     </section>
   )
