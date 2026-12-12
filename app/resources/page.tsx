@@ -34,8 +34,13 @@ export default function ResourcesPage() {
             ChatGPT for Business
           </h2>
           <p className="mt-3 max-w-2xl text-graphite">
-            Each lesson tackles one business problem with a prompt you can copy and a challenge you can try.
+            Start with a business problem. Try a tool or workflow, then decide what to change and how you’ll measure the result.
           </p>
+          <aside className="mt-6 max-w-2xl rounded-xl border border-silver bg-cloud p-5" aria-labelledby="profit-tool">
+            <h3 id="profit-tool" className="font-heading text-xl font-semibold text-navy">How many sales will it take?</h3>
+            <p className="mt-2 text-graphite">Change your price, fees, and costs to see your break-even point and the sales you’d need to reach your goal.</p>
+            <Link href="https://ai-discovery-lab.bethaden.chatgpt.site/#profit-calculator" className="mt-3 inline-block font-semibold text-[#006b65] underline underline-offset-4">Try the free Digital Product Profit Calculator</Link>
+          </aside>
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {lessons.map((lesson) => (
               <ArticleCard key={lesson.slug} {...lesson} href={`/articles/${lesson.slug}`} />

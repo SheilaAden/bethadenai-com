@@ -114,10 +114,10 @@ export default function Home() {
         <Container>
           <h2 className="text-3xl md:text-4xl">Put it to work</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <Link href="/articles" className="ba-card rounded-xl bg-navy p-7 text-white">
-              <h3 className="text-2xl">Discovery Lab</h3>
-              <p className="my-4">Try a practical AI lesson on a task you already have on your plate.</p>
-              <strong className="text-[#75e5da]">Browse the lessons →</strong>
+            <Link href="https://ai-discovery-lab.bethaden.chatgpt.site" className="ba-card rounded-xl bg-navy p-7 text-white">
+              <h3 className="text-2xl">AI Discovery Lab</h3>
+              <p className="my-4">Start with a business problem and try a tool or workflow your team can repeat.</p>
+              <strong className="text-[#75e5da]">Open the free Discovery Lab</strong>
             </Link>
             <Link href="/resources" className="ba-card flex items-center gap-4 rounded-xl border border-silver p-6">
               <Image src="/images/meeting-follow-through-kit.png" alt="" width={112} height={112} className="h-auto w-1/4 rounded-lg" />
