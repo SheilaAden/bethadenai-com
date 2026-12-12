@@ -38,8 +38,9 @@ export function ArticleDetail({ article, url, parent }: {
     ? {
         'turn-an-onboarding-checklist-into-a-quiz': { tagline: 'From checklist to practice.', icon: '✓' },
         'control-your-chatgpt-research-sources': { tagline: 'Check the source before you buy.', icon: '↗' },
+        'review-a-vendor-invoice-before-you-pay': { tagline: 'Match the charge to the paperwork.', icon: '✓' },
         'better-chatgpt-prompts-start-with-better-context': { tagline: 'Say it naturally. Give it context.', icon: 'R' },
-      }[article.slug as 'turn-an-onboarding-checklist-into-a-quiz' | 'control-your-chatgpt-research-sources' | 'better-chatgpt-prompts-start-with-better-context']
+      }[article.slug as 'turn-an-onboarding-checklist-into-a-quiz' | 'control-your-chatgpt-research-sources' | 'better-chatgpt-prompts-start-with-better-context' | 'review-a-vendor-invoice-before-you-pay']
     : undefined
 
   /* ── Structured Data ── */
