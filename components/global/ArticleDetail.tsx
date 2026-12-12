@@ -39,8 +39,9 @@ export function ArticleDetail({ article, url, parent }: {
         'turn-an-onboarding-checklist-into-a-quiz': { tagline: 'From checklist to practice.', icon: '✓' },
         'control-your-chatgpt-research-sources': { tagline: 'Check the source before you buy.', icon: '↗' },
         'review-a-vendor-invoice-before-you-pay': { tagline: 'Match the charge to the paperwork.', icon: '✓' },
+        'never-let-a-quote-go-cold': { tagline: 'Give the quote a next step.', icon: '✓' },
         'better-chatgpt-prompts-start-with-better-context': { tagline: 'Say it naturally. Give it context.', icon: 'R' },
-      }[article.slug as 'turn-an-onboarding-checklist-into-a-quiz' | 'control-your-chatgpt-research-sources' | 'better-chatgpt-prompts-start-with-better-context' | 'review-a-vendor-invoice-before-you-pay']
+      }[article.slug as 'turn-an-onboarding-checklist-into-a-quiz' | 'control-your-chatgpt-research-sources' | 'better-chatgpt-prompts-start-with-better-context' | 'review-a-vendor-invoice-before-you-pay' | 'never-let-a-quote-go-cold']
     : undefined
 
   /* ── Structured Data ── */
