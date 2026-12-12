@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Container } from '@/components/global/Container'
 import { CTABlock } from '@/components/global/CTABlock'
-import { LaunchWorkflow } from '@/components/global/LaunchWorkflow'
+import { ClarityBoard, LaunchWorkflow } from '@/components/global/LaunchWorkflow'
 import { OwnerKnowledgeOffer } from '@/components/global/OwnerKnowledgeOffer'
 import { Section } from '@/components/global/Section'
 import { operationsDescription, operationsServices, selectedWork } from '@/lib/operations'
@@ -16,14 +16,19 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <section className="border-b border-silver bg-cloud py-10 md:py-14">
+      <section className="ba-hero border-b border-silver bg-cloud py-10 md:py-14">
         <Container className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
             <p className="mb-5 text-sm font-semibold tracking-wide text-[#006b65]">
               Beth Aden · Strategic Operations &amp; AI Systems Partner
             </p>
             <h1 className="max-w-3xl text-4xl tracking-tight sm:text-5xl lg:text-6xl">
-              When everything runs through you, I help your team move the work forward.
+              Everything runs through you.<br />
+              <span className="ba-mark">Let’s fix that.
+                <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M3 11 Q122 -3 297 7 Q172 4 64 12" stroke="#00b8ae" strokeWidth="3" strokeLinecap="round" fill="none"/>
+                </svg>
+              </span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-graphite">
               I step in when a launch is stuck, deadlines are slipping, or your team keeps coming back to you for the same
@@ -46,6 +51,7 @@ export default function Home() {
         </Container>
       </section>
 
+      <ClarityBoard />
       <OwnerKnowledgeOffer showHandoff />
 
       <LaunchWorkflow />
@@ -55,7 +61,7 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl">Where I can step in</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {operationsServices.map(({ id, title, description }) => (
-              <article key={id} className="flex flex-col rounded-lg border border-silver bg-white p-6">
+              <article key={id} className="ba-card flex flex-col rounded-lg border border-silver bg-white p-6">
                 <h3 className="text-xl">{title}</h3>
                 <p className="mb-5 mt-3 flex-1 text-graphite">{description}</p>
                 <Link href={`/services#${id}`} className="font-semibold text-[#006b65] underline-offset-4 hover:underline">
@@ -87,7 +93,11 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl">Selected work</h2>
           <div className="my-8 grid gap-8 md:grid-cols-2">
             {selectedWork.map(({ slug, title, description }) => (
-              <article key={title} className="border-t border-navy/20 pt-5">
+              <article key={title} className="ba-card rounded-xl bg-white p-6">
+                <div className="mb-5 flex flex-wrap items-center gap-2 text-sm font-semibold text-[#006b65]">
+                  {(slug === 'product-relaunch' ? ['Stock', 'Checkout', 'Shipping'] : ['Bid review', 'Open orders', 'Routing']).map((step, i) =>
+                    <span key={step}>{i > 0 && '→ '}{step}</span>)}
+                </div>
                 <h3 className="text-xl"><Link href={`/work/${slug}`} className="underline-offset-4 hover:underline">{title}</Link></h3>
                 <p className="mt-3 text-graphite">{description}</p>
               </article>
@@ -96,6 +106,27 @@ export default function Home() {
           <Link href="/work" className="font-semibold text-[#006b65] underline underline-offset-4">
             See more of my work
           </Link>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <h2 className="text-3xl md:text-4xl">Put it to work</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <Link href="/articles" className="ba-card rounded-xl bg-navy p-7 text-white">
+              <h3 className="text-2xl">Discovery Lab</h3>
+              <p className="my-4">Try a practical AI lesson on a task you already have on your plate.</p>
+              <strong className="text-[#75e5da]">Browse the lessons →</strong>
+            </Link>
+            <Link href="/resources" className="ba-card flex items-center gap-4 rounded-xl border border-silver p-6">
+              <Image src="/images/meeting-follow-through-kit.png" alt="" width={112} height={112} className="h-auto w-1/4 rounded-lg" />
+              <div>
+                <h3 className="text-2xl">Business Toolkit</h3>
+                <p className="my-4">Turn meeting notes into decisions, owners and deadlines with the Meeting Follow-Through Kit.</p>
+                <strong className="text-[#006b65]">Explore resources →</strong>
+              </div>
+            </Link>
+          </div>
         </Container>
       </Section>
 

@@ -99,3 +99,31 @@ h4, h5, h6 {
   --tw-prose-th-borders:  #E8EDF2;
   --tw-prose-td-borders:  #E8EDF2;
 }
+
+.ba-board{background:radial-gradient(ellipse at 80% 50%,#134459,transparent 65%),#0b1f33;color:white;padding:clamp(3rem,6vw,6rem) 0;overflow:hidden}
+.ba-grid{display:grid;align-items:center;gap:3rem}
+.ba-label,.ba-note small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;font-weight:700}
+.ba-label{color:#75e5da;margin-bottom:1rem}
+.ba-stack{display:grid;gap:.85rem;padding:0 5%}
+.ba-note{display:flex;align-items:center;gap:clamp(.5rem,1.4vw,1rem);background:#fff;color:#0b1f33;border-radius:12px;min-height:5.2rem;padding:.9rem;box-shadow:0 8px 22px #0002}
+.ba-note span{font-weight:700;color:#006b65;background:#dcf9f4;padding:.45rem;border-radius:8px}
+.ba-note b{margin-left:auto;white-space:nowrap;font-size:.8rem}
+.ba-note small{color:#006b65;letter-spacing:.06em}
+.ba-stack[data-sorted=false] .ba-note{transform:translateX(-4%) rotate(-3deg);background:#fff5df}
+.ba-stack[data-sorted=false] .ba-note:nth-child(2){transform:translateX(5%) rotate(3deg);background:#ffede7}
+.ba-stack[data-sorted=false] .ba-note:last-child{transform:translateX(-1%) rotate(-1deg)}
+.ba-mark{position:relative;display:inline-block;color:#006b65}
+.ba-mark svg{position:absolute;left:0;top:95%;width:100%;height:20%;stroke-dasharray:1}
+@media(min-width:900px){.ba-grid{grid-template-columns:1fr 1.15fr}}
+@media(max-width:480px){.ba-stack{font-size:.88rem}.ba-note{padding:.65rem}}
+@media(prefers-reduced-motion:no-preference){
+.ba-note{transition:transform .65s cubic-bezier(.2,.8,.2,1),background .55s}
+.ba-note:nth-child(2){transition-delay:.12s}.ba-note:last-child{transition-delay:.24s}
+.ba-mark svg{animation:ba-draw .65s .35s backwards}
+.ba-hero h1,.ba-hero img{animation:ba-rise .65s backwards}
+.ba-hero img{animation-delay:.12s}
+.ba-hero a,.ba-card{transition:transform .2s,box-shadow .2s}
+.ba-hero a:hover,.ba-card:hover,.ba-card:focus-within{transform:translateY(-4px);box-shadow:0 12px 30px #0b1f3317}
+@keyframes ba-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ba-rise{from{opacity:0;transform:translateY(12px)}}
+}
