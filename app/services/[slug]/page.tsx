@@ -1,3 +1,4 @@
+import { Recommendation } from '@/components/global/BethTestimonials'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Container } from '@/components/global/Container'
@@ -76,6 +77,7 @@ export default async function ServicePage({params}:Props) {
         <ol>{e.steps.map((step,i)=><li key={step} className="flex gap-4 border-t border-white/20 py-4"><strong className="text-[#75e5da]">0{i+1}</strong>{step}</li>)}</ol>
       </section>
     </div>
+    <div className="mt-10"><Recommendation by={e.id === "workflow-systems" ? "wendy" : "mike"} /></div>
     <section className="mt-10 rounded-xl bg-silver p-7">
       <h2 className="text-2xl">{e.ask}</h2>
       <Link className="mt-5 inline-block rounded-md bg-[#006b65] px-5 py-3 font-semibold text-white" href={'/contact?reason='+e.id+'#contact-form'}>Talk through what’s stuck →</Link>

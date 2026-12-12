@@ -1,3 +1,4 @@
+import { Recommendation } from '@/components/global/BethTestimonials'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -83,6 +84,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           </section>
         </Container>
       </Section>
+      {slug === "product-relaunch" && <Container className="pb-12"><Recommendation by="mike" /></Container>}
       <CTABlock headline="What work needs someone to pull it together?"
         primaryCTA={{ text: 'Talk Through What’s Stuck', href: '/contact' }} />
     </>

@@ -1,3 +1,4 @@
+import { Recommendation } from '@/components/global/BethTestimonials'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/global/Container'
@@ -95,6 +96,10 @@ export default function ServicesPage() {
           ))}
         </Container>
       </Section>
+      <Container className="grid gap-5 pb-12 md:grid-cols-2">
+        <Recommendation by="mike" />
+        <Recommendation by="patty" />
+      </Container>
       <CTABlock headline="Let’s talk through the work"
         body="Tell me what you’re trying to move forward and what’s getting in the way."
         primaryCTA={{ text: 'Talk Through What’s Stuck', href: '/contact' }} />

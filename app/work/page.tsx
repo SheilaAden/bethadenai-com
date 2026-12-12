@@ -1,3 +1,4 @@
+import { BethTestimonials } from '@/components/global/BethTestimonials'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/global/Container'
@@ -24,6 +25,7 @@ export default function WorkPage() {
           <Gallery />
         </Container>
       </div>
+      <BethTestimonials />
       <Section background="navy">
         <Container>
           <div className="max-w-3xl text-white">

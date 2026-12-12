@@ -1,3 +1,4 @@
+import { BethTestimonials } from '@/components/global/BethTestimonials'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -110,6 +111,7 @@ export default function Home() {
         </Container>
       </Section>
 
+      <BethTestimonials />
       <Section>
         <Container>
           <h2 className="text-3xl md:text-4xl">Put it to work</h2>

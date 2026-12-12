@@ -1,3 +1,4 @@
+import { Recommendation } from '@/components/global/BethTestimonials'
 import type { Metadata } from 'next'
 import { Container } from '@/components/global/Container'
 import { CTABlock } from '@/components/global/CTABlock'
@@ -32,6 +33,7 @@ export default function SpeakingPage() {
           </article>
         </Container>
       </Section>
+      <Container className="pb-12"><Recommendation by="erin" /></Container>
       <CTABlock headline="Planning an event or team workshop?"
         primaryCTA={{ text: 'Ask About Speaking', href: '/contact' }} />
     </>
