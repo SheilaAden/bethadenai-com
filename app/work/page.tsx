@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/global/Container'
-import { CTABlock } from '@/components/global/CTABlock'
+import Gallery from './Gallery'
 import { Section } from '@/components/global/Section'
-import { selectedWork } from '@/lib/operations'
+
 
 export const metadata: Metadata = {
   title: 'Selected Operations & Systems Work',
@@ -14,41 +14,28 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <Section background="silver">
+      <div className="bg-cloud py-12 md:py-16">
         <Container>
-          <h1 className="text-4xl md:text-5xl">Selected work</h1>
-          <p className="mt-5 max-w-2xl text-lg text-graphite">
-            Here’s what it looks like when I step into work with a lot of moving parts, get the right people aligned, and help the team carry it through.
-          </p>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-[#006b65]">Selected work</p>
+          <h1 className="text-4xl tracking-tight md:text-5xl lg:text-6xl">Real businesses. Real problems.<br/>
+            <span className="text-[#006b65]">Here’s how I get things moving.</span>
+          </h1>
+          <p className="mt-5 max-w-3xl text-lg text-graphite">Pick a project and try a decision the team faces. You’ll see who takes it from there, what they need and where the work goes next.</p>
+          <Gallery />
         </Container>
-      </Section>
-      <Section>
-        <Container className="grid gap-6 md:grid-cols-3">
-          {selectedWork.map(({ slug, title, description }) => (
-            <article key={title} className="rounded-lg border border-silver bg-white p-6">
-              <h2 className="text-2xl">{title}</h2>
-              <p className="mt-4 text-graphite">{description}</p>
-              <Link href={`/work/${slug}`} aria-label={`Read case study: ${title}`} className="mt-5 inline-block font-semibold text-[#006b65] underline underline-offset-4">
-                Read case study
-              </Link>
-            </article>
-          ))}
-          <article className="rounded-lg border border-silver bg-white p-6">
-            <h2 className="text-2xl">Ozark Mountains Distillery</h2>
-            <p className="mt-4 text-graphite">
-              I built the Proofmaster™ calculator for distillery workflows and supported business planning,
-              marketing, and investor materials with practical AI workflows.
+      </div>
+      <Section background="navy">
+        <Container>
+          <div className="max-w-3xl text-white">
+            <h2 className="text-3xl md:text-4xl">You don’t need another person telling you what’s wrong.</h2>
+            <p className="mt-5 text-xl text-silver">You need someone who can step in, sort it out, and help your team get it done.</p>
+            <p className="ba-mark mt-5 pb-1 text-xl italic" style={{color:'#75e5da'}}>Beth Aden
+              <svg viewBox="0 0 110 10" aria-hidden="true"><path pathLength="1" d="M1 8 Q48 0 109 5" stroke="currentColor" strokeWidth="2" fill="none"/></svg>
             </p>
-          </article>
+            <div><Link className="mt-8 inline-block rounded-md bg-white px-5 py-3 font-semibold text-navy hover:bg-silver" href="/contact">Let’s talk about your business →</Link></div>
+          </div>
         </Container>
       </Section>
-      <Container className="pb-8">
-        <p className="text-sm text-graphite">
-          Resource · <Link href="/resources/what-is-ai-visibility" className="text-[#006b65] underline underline-offset-4">What is AI visibility?</Link>
-        </p>
-      </Container>
-      <CTABlock headline="Tell me what you’re working on"
-        primaryCTA={{ text: 'Talk Through What’s Stuck', href: '/contact' }} />
     </>
   )
 }
