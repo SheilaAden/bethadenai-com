@@ -133,7 +133,7 @@ export function ClarityBoard() {
     }, { threshold: 0.35 })
     observer.observe(board.current)
     return () => { observer.disconnect(); window.clearTimeout(timer) }
-  }, [sorted, manual]
+  }, [sorted, manual])
   return (
     <section className="ba-board">
       <Container>
