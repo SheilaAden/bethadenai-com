@@ -127,3 +127,8 @@ h4, h5, h6 {
 @keyframes ba-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ba-rise{from{opacity:0;transform:translateY(12px)}}
 }
+
+/* Keep the shared shell on regular pages, including client-side navigation. */
+body:has(#beth-portfolio) > header, body:has(#beth-portfolio) > footer { display:none }
+#beth-portfolio :is(input,select,textarea) { max-width:100%; font-size:1rem }
+#beth-portfolio :is(a,button,input,select,textarea):focus-visible { outline:3px solid #00b8ae; outline-offset:3px }

@@ -10,7 +10,7 @@ import { useState, FormEvent } from 'react'
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error'
 
-export function ContactForm({ initialReason = '' }: { initialReason?: string }) {
+export function ContactForm({ initialReason = '', portfolio }: { initialReason?: string; portfolio?: 'assessment' | 'inquiry' }) {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -21,6 +21,7 @@ export function ContactForm({ initialReason = '' }: { initialReason?: string }) 
 
     const formData = new FormData(e.currentTarget)
     const payload = {
+      portfolio,
       name:     formData.get('name')     as string,
       business: formData.get('business') as string,
       email:    formData.get('email')    as string,
@@ -81,11 +82,11 @@ export function ContactForm({ initialReason = '' }: { initialReason?: string }) 
       className="scroll-mt-24 bg-cloud rounded-lg p-6 md:p-8 border border-silver"
     >
       <p className="font-heading font-semibold text-navy text-base mb-5">
-        Send a message
+        {portfolio === "assessment" ? "Request an operations assessment" : "Send a message"}
       </p>
       <form
         className="space-y-5"
-        noValidate
+        noValidate={!portfolio}
         onSubmit={handleSubmit}
       >
         {/* Name */}

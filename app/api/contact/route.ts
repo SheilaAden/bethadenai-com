@@ -15,6 +15,7 @@ interface ContactPayload {
   business: string
   email: string
   reason: string
+  portfolio?: 'assessment' | 'inquiry'
   message?: string
 }
 
@@ -56,7 +57,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const subject = `New inquiry: ${reason} — ${name} (${business})`
+    const source = body.portfolio === 'assessment' ? 'Portfolio assessment request' : body.portfolio === 'inquiry' ? 'Portfolio inquiry' : ''
+    const subject = `${source || 'New inquiry'}: ${reason} — ${name} (${business})`
 
     const textBody = [
       `Name:          ${name}`,
@@ -132,6 +134,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (source) console.info('[portfolio]', source)
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('[contact] Unexpected error:', error)

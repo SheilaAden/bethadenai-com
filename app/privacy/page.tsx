@@ -101,6 +101,7 @@ export default function PrivacyPage() {
               how visitors find and use the site. Vercel Analytics collects anonymized, aggregate
               data — pages viewed, general location by region, browser type — without
               identifying individual visitors or using cookies for tracking.
+              On the portfolio page I also count demo interactions, completed calculations and successful inquiries in server logs. These event labels exclude calculator inputs and form contents.
             </p>
 
             <p>

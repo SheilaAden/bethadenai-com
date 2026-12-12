@@ -1,5 +1,6 @@
 'use client'
 
+import { recordPortfolio } from '../portfolio/events'
 import Link from 'next/link'
 import { useState } from 'react'
 import { selectedWork } from '@/lib/operations'
@@ -119,4 +120,34 @@ export default function Gallery() {
       {visible.map(project=><Project key={project.title} project={project}/>)}
     </div>
   </>
+}
+
+const choices = [
+  ['Launch a product','launch'],['Route field work','field'],['Build a calculator','calculator'],
+  ['Create a book','books'],['Assign meeting tasks','meetings'],['Check an invoice','invoice'],['Brief the owner','brief']
+]
+export function PortfolioProjects(){
+  const [active,setActive]=useState(0)
+  const [tracked,track]=useState<number[]>([])
+  function note(i:number){
+    if(tracked.includes(i)) return
+    track([...tracked,i])
+    recordPortfolio('demo-'+choices[i][1])
+  }
+  return <section id="examples" className="grid items-start gap-8 py-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+    <div>
+      <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#006b65]">Interactive portfolio</p>
+      <h2 className="text-3xl md:text-4xl">Pick a problem. Try the fix.</h2>
+      <p className="my-5 text-graphite">Choose an example, then try the controls inside it. The examples use sample data.</p>
+      <div role="group" aria-label="Choose a demonstration" className="flex flex-wrap gap-2">
+        {choices.map(([label],i)=><button type="button" key={label} aria-controls="active-example" aria-pressed={active===i}
+          className="cursor-pointer rounded-lg border border-navy/30 px-3 py-2.5 text-sm font-semibold hover:border-teal aria-pressed:bg-navy aria-pressed:text-white"
+          onClick={()=>{setActive(i);note(i)}}>{label}</button>)}
+      </div>
+    </div>
+    <div id="active-example" className="min-w-0" onClickCapture={()=>note(active)} onChangeCapture={()=>note(active)}>
+      <span role="status" className="sr-only">{projects[active].title}</span>
+      <Project key={active} project={projects[active]} />
+    </div>
+  </section>
 }
