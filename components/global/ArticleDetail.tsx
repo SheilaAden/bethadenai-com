@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import type { Article } from '@/types'
@@ -25,6 +26,7 @@ export function articleMetadata(article: Article, url: string): Metadata {
       type: 'article',
       ...(article.date && { publishedTime: article.date }),
       authors: ['Beth Aden'],
+      images: ['/images/beth-aden-portrait.webp'],
     },
   }
 }
@@ -209,6 +211,17 @@ export function ArticleDetail({ article, url, parent }: {
           </div>
         </Container>
       </section>
+      <Container className="pb-12">
+        <aside className="mx-auto max-w-3xl rounded-xl bg-silver p-6">
+          <h2 className="text-xl">Put this to work with your team</h2>
+          <p className="my-3">I’m <Link href="/about" className="underline">Beth Aden</Link>. I help teams turn recurring decisions into clear steps, owners and deadlines.</p>
+          <div className="flex flex-wrap gap-5 font-semibold text-[#006b65]">
+            <Link href="/services/workflow-systems">Build a workflow →</Link>
+            <Link href="/services/project-coordination">Coordinate a launch →</Link>
+            <Link href="/services/operations-support">Get operations support →</Link>
+          </div>
+        </aside>
+      </Container>
     </>
   )
 }

@@ -4,7 +4,7 @@ import { Container } from '@/components/global/Container'
 import { getAllArticles } from '@/lib/articles'
 
 export const metadata: Metadata = {
-  title: 'Articles',
+  title: 'Business Workflows, Launches & Practical AI Guides',
   description: 'Beth Aden writes about launch readiness, operational handoffs, and practical tools teams can use to get work done.',
   alternates: { canonical: '/articles' },
 }

@@ -1,5 +1,5 @@
 export const operationsDescription =
-  'Beth Aden brings order to operational chaos by coordinating teams, clarifying ownership, and building systems that move launches, bids, and business transitions forward.'
+  'Beth Aden helps business owners fix broken workflows, coordinate launches and use practical AI. Remote operations consulting for teams across the United States.'
 
 export const operationsServices = [
   {

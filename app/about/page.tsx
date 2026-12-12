@@ -5,7 +5,7 @@ import { CTABlock } from '@/components/global/CTABlock'
 import { Section } from '@/components/global/Section'
 
 export const metadata: Metadata = {
-  title: 'About Beth Aden | Strategic Operations & AI Systems Partner',
+  title: {absolute:'About Beth Aden | Operations Consultant & AI Systems Builder'},
   description: 'Meet Beth Aden, a hands-on strategic operations partner and practical AI systems builder.',
   alternates: { canonical: '/about' },
 }
@@ -19,7 +19,7 @@ export default function AboutPage() {
             <h1 className="text-4xl md:text-5xl">I’m Beth Aden.</h1>
             <p className="mt-5 text-xl font-semibold">Strategic Operations &amp; AI Systems Partner</p>
             <div className="mt-6 space-y-5 text-lg text-graphite">
-              <p>I started in business. I know what it feels like when everyone is busy and the one thing that needs to move is still sitting there.</p>
+              <p>I’m an operations consultant and AI systems builder working remotely with teams across the United States. I know what it feels like when everyone is busy and the one thing that needs to move is still sitting there.</p>
               <p>
                 I work with business owners and leadership teams when a project crosses departments, a handoff keeps getting missed,
                 or a new process needs someone to carry it into day-to-day use. I get the right people in the conversation, make the

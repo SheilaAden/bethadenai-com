@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '@/lib/articles'
-import { selectedWork } from '@/lib/operations'
+import { operationsServices, selectedWork } from '@/lib/operations'
 
 /* ─────────────────────────────────────────────
    SITEMAP.XML
@@ -13,19 +13,15 @@ import { selectedWork } from '@/lib/operations'
 const BASE_URL = 'https://www.bethadenai.com'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: `${BASE_URL}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/work`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/` },
+    { url: `${BASE_URL}/services` },
+    { url: `${BASE_URL}/work` },
     { url: `${BASE_URL}/articles` },
     { url: `${BASE_URL}/resources` },
-    { url: `${BASE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/speaking`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${BASE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${BASE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${BASE_URL}/about` },
+    { url: `${BASE_URL}/speaking` },
+    { url: `${BASE_URL}/contact` },
     { url: `${BASE_URL}/resources/what-is-ai-visibility` },
   ]
 
@@ -37,5 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE_URL}/articles/${slug}`,
   }))
 
-  return [...staticRoutes, ...caseStudyRoutes, ...articleRoutes]
+  const services = operationsServices.map(({id}) => ({ url: BASE_URL + '/services/' + id }))
+  return [...staticRoutes, ...services, ...caseStudyRoutes, ...articleRoutes]
 }

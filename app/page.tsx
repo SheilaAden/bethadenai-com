@@ -10,6 +10,7 @@ import { operationsDescription, operationsServices, selectedWork } from '@/lib/o
 
 export const metadata: Metadata = {
   title: { absolute: 'Beth Aden | Strategic Operations & AI Systems Partner' },
+  alternates: { canonical: '/' },
   description: operationsDescription,
 }
 
@@ -64,7 +65,7 @@ export default function Home() {
               <article key={id} className="ba-card flex flex-col rounded-lg border border-silver bg-white p-6">
                 <h3 className="text-xl">{title}</h3>
                 <p className="mb-5 mt-3 flex-1 text-graphite">{description}</p>
-                <Link href={`/services#${id}`} className="font-semibold text-[#006b65] underline-offset-4 hover:underline">
+                <Link href={`/services/${id}`} className="font-semibold text-[#006b65] underline-offset-4 hover:underline">
                   Explore {title.toLowerCase()}
                 </Link>
               </article>

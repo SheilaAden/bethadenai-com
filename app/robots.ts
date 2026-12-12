@@ -5,9 +5,7 @@ import type { MetadataRoute } from 'next'
    Next.js metadata route — generates /robots.txt at build time.
 
    Explicitly allows the major AI crawlers (in addition to the
-   default wildcard allow) so it's unambiguous that Beth Aden AI
-   wants to be crawled, read, and cited by AI answer engines —
-   the exact outcome this business sells to clients.
+   default wildcard rule) while excluding API routes.
    ───────────────────────────────────────────── */
 
 export default function robots(): MetadataRoute.Robots {
@@ -21,22 +19,22 @@ export default function robots(): MetadataRoute.Robots {
       // AI / answer-engine crawlers — named explicitly so there's no
       // ambiguity about intent, even though the wildcard rule above
       // already allows them.
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'ChatGPT-User', allow: '/' },
-      { userAgent: 'OAI-SearchBot', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Perplexity-User', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'Claude-User', allow: '/' },
-      { userAgent: 'anthropic-ai', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-      { userAgent: 'GoogleOther', allow: '/' },
-      { userAgent: 'CCBot', allow: '/' },
-      { userAgent: 'Bytespider', allow: '/' },
-      { userAgent: 'Applebot', allow: '/' },
-      { userAgent: 'Applebot-Extended', allow: '/' },
-      { userAgent: 'cohere-ai', allow: '/' },
-      { userAgent: 'Meta-ExternalAgent', allow: '/' },
+      { userAgent: 'GPTBot', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'ChatGPT-User', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'OAI-SearchBot', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'PerplexityBot', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Perplexity-User', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'ClaudeBot', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Claude-User', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'anthropic-ai', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Google-Extended', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'GoogleOther', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'CCBot', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Bytespider', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Applebot', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Applebot-Extended', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'cohere-ai', allow: '/', disallow: ['/api/'] },
+      { userAgent: 'Meta-ExternalAgent', allow: '/', disallow: ['/api/'] },
     ],
     sitemap: 'https://www.bethadenai.com/sitemap.xml',
     host: 'https://www.bethadenai.com',

@@ -7,7 +7,7 @@ import { Section } from '@/components/global/Section'
 import { operationsServices, selectedWork } from '@/lib/operations'
 
 export const metadata: Metadata = {
-  title: 'Strategic Operations & AI Systems Services',
+  title: 'Operations Consulting, Workflow Design & AI Systems',
   description: 'Hands-on operations consulting for stalled projects, launches, bids, and business transitions. Beth Aden helps teams clarify ownership and build workflows they can run.',
   alternates: { canonical: '/services' },
 }
@@ -86,6 +86,7 @@ export default function ServicesPage() {
               <div>
                 <h2 className="text-2xl md:text-3xl">{title}</h2>
                 <p className="mt-4 max-w-xl text-graphite">{description}</p>
+                <Link className="mt-4 inline-block font-semibold text-[#006b65] underline" href={`/services/${id}`}>Explore {title.toLowerCase()} →</Link>
               </div>
               <ul className="list-disc space-y-2 pl-6 text-graphite">
                 {deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}

@@ -36,9 +36,7 @@ export const metadata: Metadata = {
   },
   description: operationsDescription,
   metadataBase: new URL('https://www.bethadenai.com'),
-  alternates: {
-    canonical: '/',
-  },
+  authors: [{ name: 'Beth Aden', url: 'https://www.bethadenai.com/about' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -75,6 +73,14 @@ export default function RootLayout({
       className={`${montserrat.variable} ${inter.variable} h-full`}
     >
       <body className="min-h-full flex flex-col font-body text-navy bg-cloud">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+          '@context':'https://schema.org',
+          '@graph':[
+            {'@type':'WebSite','@id':'https://www.bethadenai.com/#website',url:'https://www.bethadenai.com/',name:'Beth Aden',publisher:{'@id':'https://www.bethadenai.com/#organization'}},
+            {'@type':'Organization','@id':'https://www.bethadenai.com/#organization',name:'Beth Aden',url:'https://www.bethadenai.com/',email:'beth@bethadenai.com',description:operationsDescription,areaServed:'United States'},
+            {'@type':'Person','@id':'https://www.bethadenai.com/about#person',name:'Beth Aden',url:'https://www.bethadenai.com/about',image:'https://www.bethadenai.com/images/beth-aden-portrait.webp',jobTitle:'Strategic Operations & AI Systems Partner',worksFor:{'@id':'https://www.bethadenai.com/#organization'},knowsAbout:['Operations consulting','Workflow design','AI automation','Product launch coordination']}
+          ]
+        })}}/>
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />

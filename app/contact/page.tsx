@@ -4,7 +4,7 @@ import { Container } from '@/components/global/Container'
 import { Section } from '@/components/global/Section'
 
 export const metadata: Metadata = {
-  title: 'Contact Beth Aden',
+  title: {absolute:'Contact Beth Aden | Operations & Workflow Consulting'},
   description: 'Talk with Beth Aden about an operational bottleneck, workflow build, upcoming project, or ongoing coordination support.',
   alternates: { canonical: '/contact' },
 }

@@ -23,5 +23,5 @@ export default async function ArticlePage({ params }: PageProps) {
   const article = getArticleBySlug(slug)
   if (!article) notFound()
 
-  return <ArticleDetail article={article} url={articleUrl(article.slug)} parent={{ label: 'Selected Work', href: '/work' }} />
+  return <ArticleDetail article={article} url={articleUrl(article.slug)} parent={{ label: 'Resources', href: '/resources' }} />
 }
