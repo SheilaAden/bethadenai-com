@@ -124,7 +124,7 @@ export function ClarityBoard() {
   const organize = useCallback(() => { if (!manual.current) setSorted(true) }, [])
   const replay = useCallback(() => { manual.current=false; setSorted(false) }, [])
   return (
-    <section className="ba-board">
+    <section id="chaos-to-clarity" className="ba-board scroll-mt-[72px]">
       <Container>
         <div className="ba-grid">
           <div>
