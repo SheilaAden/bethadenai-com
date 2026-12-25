@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      { source: '/resources/what-is-ai-visibility', destination: '/articles/how-to-get-your-business-found', permanent: true },
       { source: '/services/ai-visibility-audit', destination: '/services', permanent: true },
       { source: '/services/ai-strategy', destination: '/services', permanent: true },
       { source: '/services/ai-implementation', destination: '/services#workflow-systems', permanent: true },

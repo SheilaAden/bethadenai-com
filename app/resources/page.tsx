@@ -79,7 +79,6 @@ export default function ResourcesPage() {
           </div>
         </Container>
       </section>
-      <Container className="pb-10"><Link className="font-semibold text-[#006b65] underline" href="/resources/what-is-ai-visibility">What is AI visibility? A guide for business owners</Link></Container>
     </>
   )
 }

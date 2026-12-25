@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/about` },
     { url: `${BASE_URL}/speaking` },
     { url: `${BASE_URL}/contact` },
-    { url: `${BASE_URL}/resources/what-is-ai-visibility` },
   ]
 
   const caseStudyRoutes: MetadataRoute.Sitemap = selectedWork.map(({ slug }) => ({
