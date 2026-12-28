@@ -57,7 +57,7 @@ export function Inquiry(){
     <div>
       <label className="mb-4 flex cursor-pointer items-start gap-3 rounded-lg bg-silver p-4 font-semibold">
         <input className="mt-1 size-5 shrink-0 accent-[#006b65]" type="checkbox" checked={assessment} onChange={e=>setAssessment(e.target.checked)}/>
-        I’d like a personalized operations assessment.
+        I’d like to discuss the $297 Business Bottleneck Assessment.
       </label>
       <ContactForm initialReason="operations-support" portfolio={assessment?'assessment':'inquiry'} />
     </div>

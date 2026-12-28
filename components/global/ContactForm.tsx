@@ -10,7 +10,7 @@ import { useState, FormEvent } from 'react'
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error'
 
-export function ContactForm({ initialReason = '', portfolio }: { initialReason?: string; portfolio?: 'assessment' | 'inquiry' }) {
+export function ContactForm({ initialReason = '', initialMessage = '', portfolio }: { initialMessage?:string; initialReason?: string; portfolio?: 'assessment' | 'inquiry' }) {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -168,7 +168,8 @@ export function ContactForm({ initialReason = '', portfolio }: { initialReason?:
             <option value="operations-support">Ongoing operations support</option>
             <option value="workflow-systems">Workflow and systems build</option>
             <option value="ai-automation">AI integration and automation</option>
-            <option value="assessment">Workflow assessment</option>
+            <option value="assessment">Business Bottleneck Assessment ($297)</option>
+            <option value="custom-gpt">Custom GPT development</option>
             <option value="training">AI and workflow training</option>
             <option value="project-coordination">Launch, bid, or transition coordination</option>
             <option value="speaking-inquiry">Speaking Inquiry</option>
@@ -186,7 +187,7 @@ export function ContactForm({ initialReason = '', portfolio }: { initialReason?:
             What’s stuck, and what needs to happen next?
             <span className="ml-1 text-xs text-graphite/50 font-normal">(optional)</span>
           </label>
-          <textarea
+          <textarea defaultValue={initialMessage}
             id="contact-message"
             name="message"
             rows={5}

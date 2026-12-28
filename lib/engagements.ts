@@ -1,0 +1,8 @@
+export const engagements:Record<string,{name:string;price:string;question:string;answer:string}>={
+ 'custom-gpt':{name:'Custom GPT development',price:'From $750',question:'What should I bring?',answer:'Bring approved reference material and three questions your team actually asks. We’ll also choose a question the assistant should refer to a person.'},
+ 'workflow-systems':{name:'Workflow and automation buildout',price:'From $1,500',question:'Do we need new software?',answer:'We start with your existing tools. I’ll flag any missing features and added costs before you approve a change.'},
+ training:{name:'AI team training',price:'From $1,000',question:'Can beginners join?',answer:'Yes. We start with a familiar task and use sample information so everyone can practice safely.'},
+ 'operations-support':{name:'Fractional operations leadership',price:'From $3,500/month',question:'What would you own each week?',answer:'We agree on the projects I coordinate, the decisions I can make and what needs your approval. You get a regular update on deadlines, risks and open decisions.'},
+ 'project-coordination':{name:'Project rescue and launch management',price:'Custom quote',question:'Can you step in midway through a project?',answer:'Yes. Show me the deadline, the last plan and what changed. I’ll identify the decisions holding up the next milestone.'},
+ 'ai-automation':{name:'AI workflow automation',price:'From $1,500',question:'Can my team approve messages before they go out?',answer:'Yes. We can keep drafts in a review queue, assign an owner and route unusual requests to a person.'}
+}

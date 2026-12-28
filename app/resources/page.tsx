@@ -30,6 +30,7 @@ export default function ResourcesPage() {
       </section>
       <section className="bg-white py-12 md:py-16" aria-labelledby="chatgpt-for-business">
         <Container>
+          <div className="mb-10 rounded-xl bg-silver p-6"><h2 className="text-2xl">What’s slowing your business down?</h2><p className="my-3">Answer seven questions and get a concrete first step for your team.</p><Link className="font-semibold text-[#006b65] underline" href="/quiz">Take the free bottleneck quiz →</Link></div>
           <h2 id="chatgpt-for-business" className="font-heading text-3xl font-semibold text-navy">
             ChatGPT for Business
           </h2>

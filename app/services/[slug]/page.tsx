@@ -4,19 +4,39 @@ import { notFound } from 'next/navigation'
 import { Container } from '@/components/global/Container'
 import { operationsServices } from '@/lib/operations'
 
+import { engagements } from '@/lib/engagements'
+const additional=[
+ {id:'custom-gpt',title:'Custom GPT Development for Small Businesses',
+ description:'Beth Aden builds custom GPTs for teams that answer recurring questions, prepare drafts or train new staff.',
+ deliverables:['A custom GPT for one defined task','Test questions and review rules','A handoff guide for your team'],
+ question:'How many times have you explained the same policy this month?',
+ intro:'We’ll turn your approved procedures into a reference assistant. I test it with people who know the work, including cases where the right answer is to ask a manager.',
+ scenario:'A new hire needs to answer a return request. The order falls outside the standard window.',
+ steps:['The assistant locates the relevant policy and identifies the missing purchase date.','The employee confirms the date and checks the policy.','The assistant prepares a manager review request without promising a refund.'],
+ link:'/work#brief',label:'Try the executive brief demo',ask:'What should your assistant help with?'},
+ {id:'training',title:'AI Training for Small Business Teams',
+ description:'Practice using AI for real work with a hands-on team workshop led by Beth Aden. Learn to check drafts, protect sensitive information and handle exceptions.',
+ deliverables:['A guided session built around one team task','Reusable instructions and a review checklist','A practice exercise your team can repeat'],
+ question:'What would you like people to do differently after training?',
+ intro:'Pick one task your staff repeat every week. We’ll work through a sample together, compare the result to your standards and practice spotting mistakes before anyone relies on it.',
+ scenario:'Two people leave a meeting with different ideas about who promised to call the vendor.',
+ steps:['Use fictional meeting notes to draft a list of tasks.','Check each owner and deadline against the original notes. Flag anything that was never agreed.','Have a teammate confirm the open items and run the same exercise independently.'],
+ link:'/work#meetings',label:'Try the meeting follow-through demo',ask:'What would you like your team to practice?'}
+]
 const examples = [
+  ...additional,
   {
-    id: 'ai-automation', title: 'AI Integration & Automation for Small Businesses',
+    id: 'ai-automation', title: 'AI Integration & Workflow Automation Consulting',
     description: 'Beth Aden builds custom GPTs, CRM workflows and follow-up automations, then trains your team to run them.',
     question: 'What did you copy and paste three times this week?',
     intro: 'Show me one task, the tools you use, and where mistakes creep in. We decide which steps need a simple rule, where AI can help, and what a person needs to approve. We test a routine case and an exception together before the team takes over.',
     scenario: 'A customer emails for a repeat quote. Their last order is in your CRM, but today’s request leaves out the quantity.',
     steps: ['The workflow matches the request to a customer record and assigns a follow-up. Unclear matches go to a person.', 'An AI assistant drafts a reply asking for the missing quantity. The salesperson checks the details and sends it.', 'The tracker flags overdue replies. Compare time per inquiry and missed follow-ups before and after the pilot.'],
-    link: '/services#build', label: 'See what I can build for your team',
+    link: '/work#invoice', label: 'Try the vendor invoice review demo',
     ask: 'Tell me which task eats up your week and what tools you use.'
   },
   {
-    id: 'operations-support', title: 'Strategic Operations Consulting for Business Owners',
+    id: 'operations-support', title: 'Fractional Director of Operations for Small Businesses',
     description: 'Beth Aden helps business owners assign decisions, coordinate teams and keep deadlines visible with ongoing remote operations support across the United States.',
     question: 'Does every decision land back on your desk?',
     intro: 'If the team leaves Monday’s meeting with a list of priorities and you spend Friday asking what happened, I can take on the follow-up. We agree on the decisions you want to keep and the ones your team can make.',
@@ -26,7 +46,7 @@ const examples = [
     ask: 'Tell me which decision keeps coming back to you.'
   },
   {
-    id: 'workflow-systems', title: 'Business Workflow Design & Team Handoffs',
+    id: 'workflow-systems', title: 'Business Process Improvement & Workflow Design',
     description: 'Beth Aden maps recurring work, builds checklists and automations, and tests the handoffs with the people using them. Start with one process your team needs to fix.',
     question: 'What stops when your go-to person takes a day off?',
     intro: 'I work with the person who knows the process best. We walk through a real example, capture the judgment calls and give another teammate a chance to run it. That test tells us what still needs work.',
@@ -36,7 +56,7 @@ const examples = [
     ask: 'Tell me which process depends on one person.'
   },
   {
-    id: 'project-coordination', title: 'Product Launch, Bid & Transition Coordination',
+    id: 'project-coordination', title: 'Project Rescue, Launch Management & Bid Coordination',
     description: 'Beth Aden coordinates product launches, bids and operational transitions across vendors and internal teams. Get a readiness checklist, owners and a handoff plan.',
     question: 'Who decides whether you’re ready to launch?',
     intro: 'I work backward from the deadline with the people responsible for delivery. We identify the decisions that could stop the project, who can make them and what the next team needs before it can start.',
@@ -52,7 +72,7 @@ export const dynamicParams = false
 export function generateStaticParams() { return examples.map(e => ({slug:e.id})) }
 function findService(slug:string) {
   const example = examples.find(e=>e.id===slug)
-  const service = operationsServices.find(s=>s.id===slug)
+  const service = [...operationsServices,...additional].find(s=>s.id===slug)
   if(!example || !service) notFound()
   return {example,service}
 }
@@ -86,6 +106,12 @@ export default async function ServicePage({params}:Props) {
         <p className="my-5 text-silver">{e.scenario}</p>
         <ol>{e.steps.map((step,i)=><li key={step} className="flex gap-4 border-t border-white/20 py-4"><strong className="text-[#75e5da]">0{i+1}</strong>{step}</li>)}</ol>
       </section>
+    </div>
+    <div className="mt-8 border-t border-silver pt-6">
+      <h2 className="text-2xl">{engagements[e.id].question}</h2>
+      <p className="mt-3 max-w-3xl">{engagements[e.id].answer}</p>
+      <p className="mt-5 font-semibold">{engagements[e.id].price} · <Link className="text-[#006b65] underline" href="/services#pricing">Compare services</Link></p>
+      <Link className="mt-3 inline-block text-[#006b65] underline" href="/assessment">Need help choosing? Explore the $297 assessment</Link>
     </div>
     <div className="mt-10"><Recommendation by={e.id === "workflow-systems" ? "wendy" : "mike"} /></div>
     <section className="mt-10 rounded-xl bg-silver p-7">

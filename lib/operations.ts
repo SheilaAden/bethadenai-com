@@ -55,6 +55,6 @@ export const selectedWork = [
       { work: 'Identify open jobs', owner: 'Field operations', handoff: 'Keep the open-job list with the team finishing that work.' },
       { work: 'Set new-order routing', owner: 'Operations', handoff: 'Tell scheduling where new orders go at cutover.' },
     ],
-    description: 'Coordinating inputs and final review for a paving services bid while supporting a field operations transition. The work includes clarifying how open work orders are handled and how new ones are routed.',
+    description: 'I coordinated a paving bid and field transition. The team assembled the questionnaire, pricing workbook and signed cover letter, then set clear rules for routing open and new orders.',
   },
 ]

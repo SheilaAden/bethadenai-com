@@ -10,11 +10,12 @@ export const metadata: Metadata = {
 }
 
 export default async function ContactPage({ searchParams }: {
-  searchParams: Promise<{ reason?: string | string[] }>
+  searchParams: Promise<{ reason?: string | string[]; demo?: string }>
 }) {
-  const { reason } = await searchParams
+  const { reason,demo } = await searchParams
+  const topic=new Map([['launch','a product launch'],['field','a field transition'],['calculator','a custom calculator'],['books','a publishing workflow'],['meetings','meeting follow-up'],['invoice','invoice review'],['brief','an executive brief']]).get(demo||'')
   const initialReason = typeof reason === 'string' && [
-    'project-coordination', 'workflow-systems', 'operations-support', 'owner-knowledge', 'ai-automation', 'assessment', 'training',
+    'project-coordination', 'workflow-systems', 'operations-support', 'owner-knowledge', 'ai-automation', 'assessment', 'training', 'custom-gpt',
   ].includes(reason) ? reason : ''
 
   return (
@@ -33,7 +34,7 @@ export default async function ContactPage({ searchParams }: {
             </a>.
           </p>
         </div>
-        <ContactForm key={initialReason} initialReason={initialReason} />
+        <ContactForm key={initialReason+topic} initialMessage={topic?'I’d like help with '+topic+'. ':''} initialReason={initialReason} />
       </Container>
     </Section>
   )

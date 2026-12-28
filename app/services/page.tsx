@@ -1,3 +1,4 @@
+import { engagements } from '@/lib/engagements'
 import { Recommendation } from '@/components/global/BethTestimonials'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -22,6 +23,7 @@ export default function ServicesPage() {
           <p className="mt-5 max-w-2xl text-lg text-graphite">
             Bring me in for a specific project, a workflow that needs fixing, or ongoing help keeping priorities and people aligned.
           </p>
+          <div className="mt-5 flex flex-wrap gap-6 font-semibold text-[#006b65] underline"><Link href="#pricing">See starting prices</Link><Link href="/quiz">Take the free quiz</Link></div>
         </Container>
       </Section>
       <Section>
@@ -31,7 +33,7 @@ export default function ServicesPage() {
             <article className="rounded-lg border border-silver bg-white p-6">
               <h3 className="text-xl">Find the problem</h3>
               <p className="my-4 text-graphite">We trace one job from request to delivery. You leave with a short list of delays, automation opportunities, and the first fix I recommend.</p>
-              <Link href="/contact?reason=assessment#contact-form" className="font-semibold text-[#006b65] underline">Request a workflow assessment</Link>
+              <Link href="/assessment" className="font-semibold text-[#006b65] underline">Explore the $297 Business Bottleneck Assessment</Link>
             </article>
             <article className="flex flex-col items-start rounded-lg border border-silver bg-white p-6">
               <h3 className="text-xl">Fix one process</h3>
@@ -61,6 +63,17 @@ export default function ServicesPage() {
               <Link href="/contact?reason=training#contact-form" className="font-semibold text-[#006b65] underline">Discuss team training</Link>
             </article>
           </div>
+        </Container>
+      </Section>
+      <Section background="silver">
+        <Container>
+          <h2 id="pricing" className="scroll-mt-24 text-3xl">What it costs to work with me</h2>
+          <p className="mt-3">Prices are in USD. We’ll agree on scope, fees and any software costs before work starts.</p>
+          <div className="mt-6 divide-y divide-silver rounded-xl bg-white px-6">
+            <Link className="flex flex-wrap justify-between gap-3 py-5 font-semibold" href="/assessment"><span className="text-[#006b65] underline">Business Bottleneck Assessment</span><span>$297</span></Link>
+            {Object.entries(engagements).map(([id,item])=><Link key={id} href={'/services/'+id} className="flex flex-wrap justify-between gap-3 py-5 font-semibold"><span className="text-[#006b65] underline">{item.name}</span><span>{item.price}</span></Link>)}
+          </div>
+          <p className="mt-4">Workflow design and AI automation can overlap. A single project gets one proposal covering the work you need.</p>
         </Container>
       </Section>
       <OwnerKnowledgeOffer />
