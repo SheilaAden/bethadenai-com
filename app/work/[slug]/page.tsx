@@ -84,7 +84,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         </Container>
       </Section>
       <CTABlock headline="What work needs someone to pull it together?"
-        primaryCTA={{ text: 'Talk Through What’s Stuck', href: '/contact' }} />
+        primaryCTA={{ text: 'Talk Through What’s Stuck', href: '/contact?reason=project-coordination#contact-form' }} />
     </>
   )
 }

@@ -53,6 +53,16 @@ export default function Home() {
         </Container>
       </section>
 
+      <Container className="py-6">
+        <div className="flex flex-wrap items-center justify-between gap-5 rounded-xl bg-navy p-6 text-white md:p-8">
+          <div><h2 className="text-2xl text-white">Where does work slow down?</h2><p className="mt-2 text-silver">Seven questions. One fix to try this week. No email required.</p></div>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/quiz" className="rounded-md bg-white px-5 py-3 font-semibold text-navy">Take the free quiz →</Link>
+            <Link href="/assessment" className="underline underline-offset-4">Explore the $297 assessment</Link>
+            <Link href="/services#pricing" className="underline underline-offset-4">See pricing</Link>
+          </div>
+        </div>
+      </Container>
       <ClarityBoard />
       <OwnerKnowledgeOffer showHandoff />
 

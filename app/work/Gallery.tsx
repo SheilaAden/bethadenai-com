@@ -60,13 +60,24 @@ const projects = [
   }
 ]
 
+const actions=[
+ ['project-coordination','Plan my product launch'],
+ ['project-coordination','Coordinate my field transition'],
+ ['workflow-systems','Discuss a custom calculator'],
+ ['project-coordination','Plan my publishing workflow'],
+ ['workflow-systems','Fix my meeting follow-up'],
+ ['ai-automation','Streamline my invoice review'],
+ ['ai-automation','Build my executive brief']
+]
 function Project({project:p}: {project: typeof projects[number]}) {
+  const index=projects.indexOf(p)
+  const [reason,cta]=actions[index]
   const [step, choose] = useState(0)
   const [abv, change] = useState(40)
   const [target, toggle] = useState(false)
   const book = p.title === 'Once & Always Books' && step < 3
   return (
-    <article className="min-w-0 overflow-hidden rounded-2xl border border-silver bg-white shadow-sm">
+    <article id={choices[index][1]} data-demo={choices[index][1]} className="scroll-mt-24 min-w-0 overflow-hidden rounded-2xl border border-silver bg-white shadow-sm">
       <div className="p-5 sm:p-7">
         <p className="text-xs font-bold uppercase tracking-widest text-[#006b65]">{p.type}</p>
         <h2 className="mt-2 text-2xl">{p.title}</h2>
@@ -102,6 +113,7 @@ function Project({project:p}: {project: typeof projects[number]}) {
           <details><summary className="cursor-pointer font-semibold">What changed on the project</summary><p className="mt-2">{p.study.outcome}</p></details>
           <Link href={'/work/'+p.study.slug} className="mt-4 inline-block font-semibold text-[#006b65] underline underline-offset-4">Read the case study →</Link>
         </div>}
+        <Link className="mt-5 block rounded-md bg-[#006b65] px-4 py-3 text-center font-semibold text-white" href={'/contact?reason='+reason+'&demo='+choices[index][1]+'#contact-form'}>{cta} →</Link>
       </div>
     </article>
   )

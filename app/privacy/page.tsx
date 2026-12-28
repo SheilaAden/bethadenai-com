@@ -97,11 +97,7 @@ export default function PrivacyPage() {
             </p>
 
             <p>
-              <strong>Analytics data.</strong> This site uses Vercel Analytics to understand
-              how visitors find and use the site. Vercel Analytics collects anonymized, aggregate
-              data — pages viewed, general location by region, browser type — without
-              identifying individual visitors or using cookies for tracking.
-              On the portfolio page I also count demo interactions, completed calculations and successful inquiries in server logs. These event labels exclude calculator inputs and form contents.
+              <strong>Analytics data.</strong> I count selected page visits, quiz starts and completions, demo interactions, calculator and store clicks, and successful inquiry submissions in server logs. These event labels exclude form contents, calculator inputs and quiz answers. The quiz calculates results in your browser.
             </p>
 
             <p>

@@ -135,6 +135,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (source) console.info('[portfolio]', source)
+    console.info('[portfolio]',reason==='assessment'||body.portfolio==='assessment'?'assessment-sent':'inquiry-sent')
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('[contact] Unexpected error:', error)

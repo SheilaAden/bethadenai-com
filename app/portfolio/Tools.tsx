@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Container } from '@/components/global/Container'
 import { ContactForm } from '@/components/global/ContactForm'
+import Link from 'next/link'
 import { recordPortfolio } from './events'
 
 const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
@@ -57,8 +58,9 @@ export function Inquiry(){
     <div>
       <label className="mb-4 flex cursor-pointer items-start gap-3 rounded-lg bg-silver p-4 font-semibold">
         <input className="mt-1 size-5 shrink-0 accent-[#006b65]" type="checkbox" checked={assessment} onChange={e=>setAssessment(e.target.checked)}/>
-        I’d like a personalized operations assessment.
+        I’d like to discuss the $297 Business Bottleneck Assessment.
       </label>
+      <Link href="/assessment" className="mb-4 inline-block font-semibold text-[#006b65] underline">See what the assessment includes</Link>
       <ContactForm initialReason="operations-support" portfolio={assessment?'assessment':'inquiry'} />
     </div>
   </section>

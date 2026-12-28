@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Montserrat, Inter } from 'next/font/google'
+import { SiteEvents } from '@/components/global/SiteEvents'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { operationsDescription } from '@/lib/operations'
@@ -81,6 +82,7 @@ export default function RootLayout({
             {'@type':'Person','@id':'https://www.bethadenai.com/about#person',name:'Beth Aden',url:'https://www.bethadenai.com/about',image:'https://www.bethadenai.com/images/beth-aden-portrait.webp',jobTitle:'Strategic Operations & AI Systems Partner',worksFor:{'@id':'https://www.bethadenai.com/#organization'},knowsAbout:['Operations consulting','Workflow design','AI automation','Product launch coordination']}
           ]
         })}}/>
+        <SiteEvents />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />

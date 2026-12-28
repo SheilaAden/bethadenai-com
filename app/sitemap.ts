@@ -14,6 +14,10 @@ const BASE_URL = 'https://www.bethadenai.com'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
+    { url: BASE_URL+'/quiz' },
+    { url: BASE_URL+'/services/training' },
+    { url: BASE_URL+'/services/custom-gpt' },
+    { url: BASE_URL+'/assessment' },
     { url: `${BASE_URL}/` },
     { url: `${BASE_URL}/portfolio` },
     { url: `${BASE_URL}/services` },
