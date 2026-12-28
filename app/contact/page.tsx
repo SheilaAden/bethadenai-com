@@ -14,7 +14,7 @@ export default async function ContactPage({ searchParams }: {
 }) {
   const { reason } = await searchParams
   const initialReason = typeof reason === 'string' && [
-    'project-coordination', 'workflow-systems', 'operations-support', 'owner-knowledge',
+    'project-coordination', 'workflow-systems', 'operations-support', 'owner-knowledge', 'ai-automation', 'assessment', 'training',
   ].includes(reason) ? reason : ''
 
   return (

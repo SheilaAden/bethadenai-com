@@ -166,7 +166,10 @@ export function ContactForm({ initialReason = '', portfolio }: { initialReason?:
             </option>
             <option value="owner-knowledge">Capture a process my team relies on me for</option>
             <option value="operations-support">Ongoing operations support</option>
-            <option value="workflow-systems">Workflow or AI systems build</option>
+            <option value="workflow-systems">Workflow and systems build</option>
+            <option value="ai-automation">AI integration and automation</option>
+            <option value="assessment">Workflow assessment</option>
+            <option value="training">AI and workflow training</option>
             <option value="project-coordination">Launch, bid, or transition coordination</option>
             <option value="speaking-inquiry">Speaking Inquiry</option>
             <option value="general-question">General Question</option>

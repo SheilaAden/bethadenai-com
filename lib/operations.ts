@@ -15,6 +15,12 @@ export const operationsServices = [
     deliverables: ['Workflow maps, checklists, and handoff guides', 'Trackers, dashboards, and exception reporting', 'Practical AI assistants or automations where they fit'],
   },
   {
+    id: 'ai-automation',
+    title: 'AI Integration & Automation',
+    description: 'Still copying inquiries into a tracker or chasing replies? I connect the tools you use, automate routine steps, and keep your team in charge of customer decisions.',
+    deliverables: ['A working automation or custom AI assistant for one recurring task', 'Review rules for missing information and exceptions', 'Hands-on team training and a guide to running the workflow'],
+  },
+  {
     id: 'project-coordination',
     title: 'Launch, Bid & Transition Coordination',
     description: 'Bring me in when an important project depends on several teams moving together. I turn the moving pieces into a plan and keep track of what has to happen before the next milestone.',
@@ -35,7 +41,7 @@ export const selectedWork = [
       { work: 'Confirm packing instructions', owner: 'Fulfillment', handoff: 'Give the warehouse a consistent way to pack orders.' },
       { work: 'Check storefront readiness', owner: 'Web team', handoff: 'Raise any checkout or shipping issues before opening orders.' },
     ],
-    description: 'Coordinating a product relaunch across the website, inventory, and fulfillment. My role is to keep launch requirements, open decisions, and team handoffs visible so each team knows what it needs from the others.',
+    description: 'I coordinated three teams before checkout opened. The warehouse updated stock counts and fulfillment confirmed how to pack aerosols for shipping.',
   },
   {
     slug: 'paving-bid-and-transition',

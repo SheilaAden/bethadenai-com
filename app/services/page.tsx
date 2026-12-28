@@ -26,8 +26,13 @@ export default function ServicesPage() {
       </Section>
       <Section>
         <Container>
-          <h2 className="text-3xl md:text-4xl">Two ways to work with me</h2>
+          <h2 className="text-3xl md:text-4xl">Four ways to work with me</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <article className="rounded-lg border border-silver bg-white p-6">
+              <h3 className="text-xl">Find the problem</h3>
+              <p className="my-4 text-graphite">We trace one job from request to delivery. You leave with a short list of delays, automation opportunities, and the first fix I recommend.</p>
+              <Link href="/contact?reason=assessment#contact-form" className="font-semibold text-[#006b65] underline">Request a workflow assessment</Link>
+            </article>
             <article className="flex flex-col items-start rounded-lg border border-silver bg-white p-6">
               <h3 className="text-xl">Fix one process</h3>
               <p className="mb-5 mt-3 flex-1 text-graphite">
@@ -49,6 +54,11 @@ export default function ServicesPage() {
                 className="font-semibold text-[#006b65] underline underline-offset-4">
                 I need ongoing operations support
               </Link>
+            </article>
+            <article className="rounded-lg border border-silver bg-white p-6">
+              <h3 className="text-xl">Train your team</h3>
+              <p className="my-4 text-graphite">Bring a recurring task to a hands-on AI workshop. Your team practices with a real example and learns how to check the output.</p>
+              <Link href="/contact?reason=training#contact-form" className="font-semibold text-[#006b65] underline">Discuss team training</Link>
             </article>
           </div>
         </Container>
@@ -87,13 +97,33 @@ export default function ServicesPage() {
               <div>
                 <h2 className="text-2xl md:text-3xl">{title}</h2>
                 <p className="mt-4 max-w-xl text-graphite">{description}</p>
-                <Link className="mt-4 inline-block font-semibold text-[#006b65] underline" href={`/services/${id}`}>Explore {title.toLowerCase()} →</Link>
+                <Link className="mt-4 inline-block font-semibold text-[#006b65] underline" href={`/services/${id}`}>Explore {id === 'ai-automation' ? 'AI integration & automation' : title.toLowerCase()} →</Link>
               </div>
               <ul className="list-disc space-y-2 pl-6 text-graphite">
                 {deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}
               </ul>
             </article>
           ))}
+        </Container>
+      </Section>
+      <Section>
+        <Container>
+          <h2 id="build" className="scroll-mt-24 text-3xl">What I can build for you</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {[
+              ['Answer repeat questions', 'A custom GPT that draws on your procedures and flags questions for a manager.', 'ai-automation'],
+              ['Keep leads from slipping away', 'A CRM workflow that assigns inquiries, drafts follow-up emails, and flags overdue replies.', 'ai-automation'],
+              ['Skip the Friday spreadsheet chase', 'An executive dashboard and automated report showing deadlines, owners, and decisions you need to make.', 'workflow-systems'],
+              ['Get new hires up to speed', 'An onboarding checklist with step-by-step procedures and a sign-off for each trainer.', 'workflow-systems'],
+              ['Keep a launch on schedule', 'A project tracker that shows which tasks are waiting on another team and who moves next.', 'project-coordination'],
+            ].map(([goal, tool, reason]) => (
+              <article key={goal} className="border-t border-silver pt-4">
+                <h3 className="text-xl">{goal}</h3>
+                <p className="my-3 text-graphite">{tool}</p>
+                <Link className="font-semibold text-[#006b65] underline" href={`/contact?reason=${reason}#contact-form`}>Discuss this project →</Link>
+              </article>
+            ))}
+          </div>
         </Container>
       </Section>
       <Container className="grid gap-5 pb-12 md:grid-cols-2">
