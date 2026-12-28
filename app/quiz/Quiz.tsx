@@ -26,10 +26,12 @@ function diagnose(a:number[]){
 }
 export default function Quiz(){
  const [answers,set]=useState<number[]>([])
+ const started=useRef(false)
  const box=useRef<HTMLDivElement>(null)
  const n=answers.length
  function move(next:number[]){
-   if(!n && next.length)recordPortfolio('quiz-start')
+   if(n===7 && !next.length)started.current=false
+   if(!started.current && next.length){started.current=true;recordPortfolio('quiz-start')}
    if(next.length===7)recordPortfolio('quiz-complete')
    set(next)
    requestAnimationFrame(()=>box.current?.focus())
@@ -46,6 +48,11 @@ export default function Quiz(){
  <div aria-live="polite">
  <p className="font-semibold text-[#006b65]">Your starting point</p><h2 className="my-4 text-3xl">{title}</h2>
  <p className="text-sm text-graphite">{high===0?'You reported no delays in these six situations.':tied?'Several areas tied. Your priority breaks the tie when it matches, otherwise the first tied area is shown.':'These two questions had the highest combined frequency.'}</p>
+ <div className="mt-5 space-y-3">{['Approvals','Handoffs','Repetitive work'].map((name,i)=>{
+ const score=answers[i*2]+answers[i*2+1]
+ return <div key={name}><div className="flex justify-between text-sm font-semibold"><span>{name}</span><span>{score} / 6</span></div><div className="mt-1 h-2 overflow-hidden rounded bg-silver"><div className="h-full bg-[#006b65]" style={{width:score/6*100+'%'}} /></div></div>
+ })}</div>
+ <p className="mt-3 text-sm text-graphite">Each pair of answers scores 0 to 3 points per question, from never to most workdays. Higher scores mean more frequent delays. Your last answer helps resolve ties.</p>
  <h3 className="mt-6 text-xl">Try this week</h3><p className="mt-2">{step}</p>
  <h3 className="mt-5 text-xl">Check the result</h3><p className="mt-2">{measure}</p>
  <Link className="mt-5 inline-block font-semibold text-[#006b65] underline" href={'/services/'+slug}>{label} →</Link>
