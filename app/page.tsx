@@ -33,8 +33,8 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-graphite">
-              I step in when a launch is stuck, deadlines are slipping, or your team keeps coming back to you for the same
-              decisions. I get clear on who owns what and build workflows your team can actually run.
+              I help business owners get stalled projects moving, fix broken handoffs, and use AI to cut repetitive work.
+              I build the system with your team, test it, and make sure everyone knows what they own.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="rounded-md bg-[#006b65] px-5 py-3 font-semibold text-white hover:bg-[#005650]">
@@ -61,13 +61,13 @@ export default function Home() {
       <Section>
         <Container>
           <h2 className="text-3xl md:text-4xl">Where I can step in</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             {operationsServices.map(({ id, title, description }) => (
               <article key={id} className="ba-card flex flex-col rounded-lg border border-silver bg-white p-6">
                 <h3 className="text-xl">{title}</h3>
                 <p className="mb-5 mt-3 flex-1 text-graphite">{description}</p>
                 <Link href={`/services/${id}`} className="font-semibold text-[#006b65] underline-offset-4 hover:underline">
-                  Explore {title.toLowerCase()}
+                  Explore {id === 'ai-automation' ? 'AI integration & automation' : title.toLowerCase()}
                 </Link>
               </article>
             ))}
@@ -76,6 +76,7 @@ export default function Home() {
             <h3 className="text-xl">What’s stuck?</h3>
             <div className="mt-4 flex flex-wrap gap-3">
               {[
+                { reason: 'ai-automation', label: 'I keep doing the same task by hand' },
                 { reason: 'project-coordination', label: 'My project is stalled' },
                 { reason: 'workflow-systems', label: 'Our handoffs keep breaking' },
                 { reason: 'operations-support', label: 'I need ongoing operations support' },

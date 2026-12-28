@@ -6,6 +6,16 @@ import { operationsServices } from '@/lib/operations'
 
 const examples = [
   {
+    id: 'ai-automation', title: 'AI Integration & Automation for Small Businesses',
+    description: 'Beth Aden builds custom GPTs, CRM workflows and follow-up automations, then trains your team to run them.',
+    question: 'What did you copy and paste three times this week?',
+    intro: 'Show me one task, the tools you use, and where mistakes creep in. We decide which steps need a simple rule, where AI can help, and what a person needs to approve. We test a routine case and an exception together before the team takes over.',
+    scenario: 'A customer emails for a repeat quote. Their last order is in your CRM, but today’s request leaves out the quantity.',
+    steps: ['The workflow matches the request to a customer record and assigns a follow-up. Unclear matches go to a person.', 'An AI assistant drafts a reply asking for the missing quantity. The salesperson checks the details and sends it.', 'The tracker flags overdue replies. Compare time per inquiry and missed follow-ups before and after the pilot.'],
+    link: '/services#build', label: 'See what I can build for your team',
+    ask: 'Tell me which task eats up your week and what tools you use.'
+  },
+  {
     id: 'operations-support', title: 'Strategic Operations Consulting for Business Owners',
     description: 'Beth Aden helps business owners assign decisions, coordinate teams and keep deadlines visible with ongoing remote operations support across the United States.',
     question: 'Does every decision land back on your desk?',
@@ -16,7 +26,7 @@ const examples = [
     ask: 'Tell me which decision keeps coming back to you.'
   },
   {
-    id: 'workflow-systems', title: 'Business Workflow Design & AI Automation',
+    id: 'workflow-systems', title: 'Business Workflow Design & Team Handoffs',
     description: 'Beth Aden maps recurring work, builds checklists and automations, and tests the handoffs with the people using them. Start with one process your team needs to fix.',
     question: 'What stops when your go-to person takes a day off?',
     intro: 'I work with the person who knows the process best. We walk through a real example, capture the judgment calls and give another teammate a chance to run it. That test tells us what still needs work.',
